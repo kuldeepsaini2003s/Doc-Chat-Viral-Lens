@@ -1,0 +1,9 @@
+import multer from "multer";
+import { env } from "../config/env.js";
+
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: env.maxUploadMb * 1024 * 1024 },
+});
+
+export { upload };
