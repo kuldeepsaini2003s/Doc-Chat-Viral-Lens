@@ -6,11 +6,13 @@ import type { ComposerProps } from "@/features/chat/types";
 
 export function ChatComposer({ value, isSending, upload, onChange, onSubmit, onAttach }: ComposerProps) {
   const fileInput = useRef<HTMLInputElement>(null);
+  const messageInput = useRef<HTMLInputElement>(null);
 
   function submit(event: React.FormEvent) {
     event.preventDefault();
     if (!value.trim() || isSending) return;
     onSubmit();
+    messageInput.current?.focus();
   }
 
   function pickFile(event: React.ChangeEvent<HTMLInputElement>) {
@@ -39,6 +41,7 @@ export function ChatComposer({ value, isSending, upload, onChange, onSubmit, onA
           </button>
 
           <input
+            ref={messageInput}
             value={value}
             onChange={(event) => onChange(event.target.value)}
             placeholder="Ask your documents"

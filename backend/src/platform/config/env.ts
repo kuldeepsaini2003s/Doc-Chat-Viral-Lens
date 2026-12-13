@@ -12,4 +12,5 @@ export const env = {
   accessTokenExpiry: process.env.ACCESS_TOKEN_EXPIRY || "7d",
   corsOrigin: process.env.CORS_ORIGIN || "http://localhost:3000",
   maxUploadMb: Number(process.env.MAX_UPLOAD_MB || 25),
+  isProduction: process.env.NODE_ENV === "production",
 };

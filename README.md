@@ -17,13 +17,13 @@ older version of a document.
 
 ## Setup
 
-**1. `backend/.env`** - paste and fill the first three:
+**1. `backend/.env`** - paste this and fill in `GROQ_API_KEY` and `JWT_SECRET` (the rest work as is with `docker compose up`):
 
 ```
-DATABASE_URL=postgresql://user:password@localhost:5432/docchat
+DATABASE_URL=postgresql://docchat:docchat@localhost:5432/docchat
+CHROMA_URL=http://localhost:8000
 GROQ_API_KEY=your_groq_api_key
 JWT_SECRET=a_long_random_secret
-CHROMA_URL=http://localhost:8000
 CHAT_MODEL=openai/gpt-oss-20b
 PORT=4000
 CORS_ORIGIN=http://localhost:3000
@@ -31,13 +31,17 @@ ACCESS_TOKEN_EXPIRY=7d
 MAX_UPLOAD_MB=25
 ```
 
+`DATABASE_URL` and `CHROMA_URL` above point at the containers from `docker compose up`. To use a hosted database instead, just swap `DATABASE_URL` for its connection string.
+
 **2. `frontend/.env`** - paste as is:
 
 ```
 NEXT_PUBLIC_API_URL=http://localhost:4000
 ```
 
-**3. Start Chroma** (leave it running): `chroma run --path ./chroma-data`
+**3. Start Postgres + ChromaDB** (one command, leave it running): `docker compose up`
+
+   Pulls and runs both databases automatically - Postgres on `:5432`, ChromaDB on `:8000` - persisting their data to `./pgdata` and `./chroma-data` in the project. Nothing to install or initialize by hand; `pnpm install` only installs the app, not the databases.
 
 **4. Run** - two commands, nothing else:
 
