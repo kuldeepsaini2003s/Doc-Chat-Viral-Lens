@@ -17,36 +17,41 @@ older version of a document.
 
 ## Setup
 
-**1. `backend/.env`** - paste and fill the first three:
+The whole stack runs in Docker: ChromaDB, the backend API, and the frontend.
+
+**1. Create `.env` in the project root** (next to `docker-compose.yml`):
 
 ```
-DATABASE_URL=postgresql://user:password@localhost:5432/docchat
+DATABASE_URL=postgresql://user:password@your-db-host:5432/docchat?sslmode=require
 GROQ_API_KEY=your_groq_api_key
 JWT_SECRET=a_long_random_secret
-CHROMA_URL=http://localhost:8000
-CHAT_MODEL=openai/gpt-oss-20b
-PORT=4000
 CORS_ORIGIN=http://localhost:3000
-ACCESS_TOKEN_EXPIRY=7d
-MAX_UPLOAD_MB=25
-```
-
-**2. `frontend/.env`** - paste as is:
-
-```
 NEXT_PUBLIC_API_URL=http://localhost:4000
 ```
 
-**3. Start Chroma** (leave it running): `chroma run --path ./chroma-data`
 
-**4. Run** - two commands, nothing else:
+**2. Run everything with one command:**
 
-| Command | Does |
-| ------- | ---- |
-| `pnpm install` | installs both apps |
-| `pnpm dev` | prisma generate + db push, then backend `:4000` and frontend `:3000` with both logs |
+```
+docker compose up -d --build
+```
 
-Open http://localhost:3000.
+| Service | Role | Port |
+| ------- | ---- | ---- |
+| chroma | vector store (pulled automatically, data in `./chroma-data`) | internal |
+| backend | Express API - runs `prisma db push` on start, then serves | `4000` |
+| frontend | Next.js app | `3000` |
+
+Open http://localhost:3000. Nothing to install by hand - the databases and the schema are set up automatically.
+
+### Local development (without Docker)
+
+```
+pnpm install
+pnpm dev          # prisma generate + db push, then backend :4000 and frontend :3000 with both logs
+```
+
+This needs a ChromaDB server running (`docker compose up -d chroma`, or `pip install chromadb && chroma run --path ./chroma-data`) and `DATABASE_URL` pointing at a Postgres.
 
 ## How it works
 

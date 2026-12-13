@@ -3,10 +3,12 @@ import * as authService from "../service/auth.service.js";
 import { validate } from "../../../shared/utils/validate.js";
 import { credentialsSchema, registerSchema } from "../schemas/auth.schema.js";
 import { sendData, sendMessage } from "../../../shared/utils/respond.js";
+import { env } from "../../../platform/config/env.js";
 
 const COOKIE_OPTIONS = {
   httpOnly: true,
   sameSite: "lax" as const,
+  secure: env.isProduction,
   path: "/",
 };
 
